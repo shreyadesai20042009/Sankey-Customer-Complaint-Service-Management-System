@@ -503,6 +503,7 @@ export const api = {
         const { data, error } = await supabase
             .from('complaint_history')
             .insert([{
+                id: generateUUID(),
                 complaint_id: complaintId,
                 action: isInternal ? 'Internal Note' : 'Comment',
                 details: message,
